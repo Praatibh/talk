@@ -1,7 +1,4 @@
 import type { NextConfig } from "next";
-import path from "node:path";
-
-const LOADER = path.resolve(__dirname, 'src/visual-edits/component-tagger-loader.js');
 
 const nextConfig: NextConfig = {
   images: {
@@ -15,20 +12,12 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'slelguoygbfzlpylpxfs.supabase.co' },
     ],
   },
-  outputFileTracingRoot: path.resolve(__dirname, '../../'),
   typescript: {
     ignoreBuildErrors: false,
   },
   eslint: {
     ignoreDuringBuilds: false,
   },
-  turbopack: {
-    rules: {
-      "*.{jsx,tsx}": {
-        loaders: []
-      }
-    }
-  }
 };
 
 export default nextConfig;
